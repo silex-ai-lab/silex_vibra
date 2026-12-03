@@ -284,7 +284,8 @@ OpenCode 토큰 카나리가 실행되지 않으면 `make test`가 실패합니�
 ## 더 보기 및 기여
 
 [기능](docs/features.md) · [문제 해결 및 제한 사항](docs/troubleshooting.md) ·
-[개발](docs/development.md) · [변경 내역](CHANGELOG.md) · [로드맵](docs/ROADMAP.md)
+[개발](docs/development.md) · [변경 내역](CHANGELOG.md) · [로드맵](docs/ROADMAP.md) ·
+[기여 안내](CONTRIBUTING.md)
 
 이슈와 풀 리퀘스트를 환영합니다. 테스트는 `swift test`가 아니라 `make test`로
 실행하세요. Xcode가 없는 머신에서 `swift test`는 테스트를 하나도 실행하지 않습니다.

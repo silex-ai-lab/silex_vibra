@@ -1,0 +1,64 @@
+name: Bug report
+description: Vibra shows a wrong state, misses a session, crashes, or a command fails.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not paste prompts, messages or transcripts. `make probe` prints project names, states, token counts and models, never message text. Replace any project name you would rather not share.
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      description: Which agent's session is affected?
+      multiple: true
+      options:
+        - Claude Code
+        - Codex
+        - OpenCode
+        - Cursor
+        - VS Code Copilot Chat
+        - Hermes
+        - Not agent-specific
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: The session was waiting on me, but Vibra showed it as working.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a Codex session and give it a task
+        2. Wait for it to finish
+        3. ...
+  - type: textarea
+    id: probe
+    attributes:
+      label: make probe output
+      description: Run `make probe` in the repository while the problem is showing.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Vibra version
+      description: "`defaults read /Applications/Vibra.app/Contents/Info CFBundleShortVersionString`, or the commit you built from."
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac
+      placeholder: macOS 15.7, Apple Silicon
+    validations:
+      required: true
+  - type: input
+    id: terminal
+    attributes:
+      label: Terminal, for jump-back problems
+      placeholder: iTerm2 3.6, inside tmux

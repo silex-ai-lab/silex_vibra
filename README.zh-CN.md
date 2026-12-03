@@ -268,7 +268,8 @@ Star 一下，下次 Agent 已经等了你半天你却没发现的时候，就�
 ## 更多与贡献
 
 [功能](docs/features.md) · [疑难解答与限制](docs/troubleshooting.md) ·
-[开发](docs/development.md) · [更新日志](CHANGELOG.md) · [路线图](docs/ROADMAP.md)
+[开发](docs/development.md) · [更新日志](CHANGELOG.md) · [路线图](docs/ROADMAP.md) ·
+[贡献指南](CONTRIBUTING.md)
 
 欢迎提交 Issue 和 Pull Request。用 `make test` 运行测试，不要用
 `swift test`：在没有 Xcode 的机器上它一个测试都不会运行。
