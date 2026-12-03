@@ -3,3 +3,4 @@ build/
 .DS_Store
 *.xcuserdatad
 __pycache__/
+.audit/

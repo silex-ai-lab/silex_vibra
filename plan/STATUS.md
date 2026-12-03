@@ -3,8 +3,8 @@
 Resume point for [OSS-GROWTH-PLAN.md](OSS-GROWTH-PLAN.md). Update this file at
 the end of every session.
 
-**Last updated:** 2026-11-13 · **Baseline commit:** `3180b69` (`main`, after
-PR #16) · **Repo stats:** not rechecked
+**Last updated:** 2026-12-02 · **Baseline commit:** `d23985a` (`main`, after
+PR #20) · **Repo stats:** not rechecked
 in this run (the run makes no network request); the last recorded figure, 1
 star, is from 2026-10-01 and is stale.
 
@@ -23,24 +23,27 @@ star, is from 2026-10-01 and is stale.
 | 9 | Topics / homepage | **Pending owner go-ahead** | Topics proposed in the Day-1 plan. Homepage after #1. |
 | 10 | `--query` + skill ecosystem | **Example done** 2026-09-28 | In `docs/features.md`; listing after #1. |
 | 11 | CONTRIBUTING + issue templates | Not started | After #1. |
-| 12 | Evidence: minutes agents waited on you | **Merged** 2026-11-13 (PR #16, `3180b69`); **next: plan task 9, owner** | `Vibra --wait-stats`; n=1 pilot in `docs/research/2026-11-12/wait-pilot.md`. No UI yet: decided after the notifications on/off weeks. Next step below. |
+| 12 | Evidence: minutes agents waited on you | **Closed** 2026-11-13 (PR #16, `3180b69`) | `Vibra --wait-stats` stays as a CLI; n=1 pilot in `docs/research/2026-11-12/wait-pilot.md`. Owner decided: no "minutes waited" UI, plan task 9 cancelled. Reasons below. |
 
-## Next step: notifications on/off weeks (item 12, plan task 9)
+## Decision: no wait-minutes UI, task 9 cancelled (item 12)
 
-Owner task, not started. Protocol: "Notifications on/off protocol" in
-[PLAN-2026-11-13-wait-minutes.md](../docs/PLAN-2026-11-13-wait-minutes.md).
+Owner decision, 2026-11-13. Plan task 9 (one week with Vibra banners on, one
+off, then compare `--wait-stats`) is cancelled, and no "minutes waited" UI
+surface will be built.
 
-1. Week A: System Settings → Notifications → Vibra → Allow Notifications
-   **on**. Leave Vibra running. Write the first and last date here.
-2. Week B: the same switch **off**, Vibra still running. Write the dates here.
-3. Then ask an agent to run, for each week,
-   `/Applications/Vibra.app/Contents/MacOS/Vibra --wait-stats --from <first> --to <last>`
-   and record both outputs and the p50 and IQR differences of `turn` seconds
-   and `blocked` minutes, with n, in `docs/research/2026-11-12/`. It is an
-   n=1 descriptive pilot: workload differs between weeks, so no causal claim.
-4. Decide whether a "minutes waited" UI surface earns its place.
+- The comparison could not answer the question. The plan already labelled it
+  an n=1 descriptive pilot: workload differs between weeks and other cues
+  (Claude Code's and Codex's own notifications, terminal bells) stay on, so a
+  difference would not show the banner's effect.
+- The existing pilot already shows the number is not actionable. 45% of Claude
+  Code's 24,289 blocked minutes come from waits over 2 h, which are time away
+  from the computer; sessions overlap, so totals overcount; a finished turn
+  waits a median of 11 minutes (`wait-pilot.md`, findings 1 and 2), which
+  we read as time spent in another session or away, an inference.
+- Vibra's useful job, telling you when an agent is stuck, already ships.
 
-Dates: week A `____` to `____`; week B `____` to `____`.
+`--wait-stats` stays for ad-hoc queries. Revisit only for a narrower question,
+such as time blocked on approvals alone.
 
 ## Open decisions
 
@@ -84,3 +87,13 @@ Dates: week A `____` to `____`; week B `____` to `____`.
   `docs/PLAN-2026-11-13-wait-minutes.md`, pilot in
   `docs/research/2026-11-12/wait-pilot.md`. 622 tests pass. Next: plan task 9
   (above), owner.
+- 2026-11-13. Owner cancelled plan task 9 and decided against a "minutes
+  waited" UI; `--wait-stats` stays as a CLI. Reasons in "Decision" above.
+- 2026-11-27. Clicking a session that runs as an Orca chat now brings Orca
+  forward instead of opening History (PR #18, `5444347`). Released as
+  [v0.5.0](https://github.com/silex-ai-lab/silex_vibra/releases/tag/v0.5.0)
+  (PR #19, `6795da2`), source only and not Developer ID signed, because item 1
+  still waits on the certificate.
+- 2026-11-27. Follow-up after the tag: the click also switches Orca to the
+  workspace that owns the chat (PR #20, `d23985a`). On `main`, not in any
+  release yet.
