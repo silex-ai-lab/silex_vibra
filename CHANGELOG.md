@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.1
+
+- **Fix: clicking a session that runs as an Orca chat also switches Orca to
+  that chat's workspace.** In 0.5.0 the click only brought Orca forward, so
+  with Orca already in front on another workspace nothing visible happened.
+  Vibra now reads `ORCA_AGENT_SESSION_ID` from the agent process, asks
+  `orca agent show --json` which worktree holds the chat, and runs
+  `orca worktree activate` on it. The link is exact per process; nothing is
+  matched on a directory or title. Orca's CLI selects a workspace, not a chat
+  tab, so a workspace with several tabs shows the one it last had open. A
+  folder workspace cannot be activated from the CLI and still only brings
+  Orca forward. Pinned by `OrcaLocatorTests`.
+- Source-only, as 0.5.0: the Developer ID certificate does not exist yet.
+
 ## 0.5.0
 
 - **Fix: clicking a session that runs as an Orca chat brings Orca forward.**
