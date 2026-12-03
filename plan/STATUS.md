@@ -21,7 +21,7 @@ PR #22, release 0.5.1) · **Repo stats:** 4 stars, no topics, no homepage
 | 8 | Per-agent guides | **Done** 2026-09-28, on `main` since `34a90ff` | `docs/agents/*.md`, per-state evidence. Follow-up: record a live Claude Code observation. |
 | 9 | Topics / homepage | **Pending owner go-ahead** | Topics proposed in the Day-1 plan. Homepage after #1. |
 | 10 | `--query` + skill ecosystem | **Example done** 2026-09-28 | In `docs/features.md`; listing after #1. |
-| 11 | CONTRIBUTING + issue templates | **Done** 2026-12-03 (branch `docs/contributing`) | Done before #1: nothing in it depends on signing. The security contact link needs private vulnerability reporting enabled on the repository. |
+| 11 | CONTRIBUTING + issue templates | **Done** 2026-12-03 (branch `docs/contributing`) | Done before #1: nothing in it depends on signing. Private vulnerability reporting enabled on the repository 2026-12-03, so the security contact link works. |
 | 12 | Evidence: minutes agents waited on you | **Closed** 2026-11-13 (PR #16, `3180b69`) | `Vibra --wait-stats` stays as a CLI; n=1 pilot in `docs/research/2026-11-12/wait-pilot.md`. Owner decided: no "minutes waited" UI, plan task 9 cancelled. Reasons below. |
 
 ## Decision: no wait-minutes UI, task 9 cancelled (item 12)
@@ -98,5 +98,7 @@ such as time blocked on approvals alone.
   release yet.
 - 2026-12-03. Added `CONTRIBUTING.md` and issue forms (item 11), linked from
   all four READMEs. Deleted 13 local and 15 remote branches whose work is on
-  `main`. Kept `chore/notarization` (never opened as a PR) and
-  `orca-jump-back` (PR #1 closed unmerged) for the owner to decide.
+  `main`. Then, on the owner's decision, deleted `chore/notarization` (never
+  opened as a PR, superseded by `release.yml`) and `orca-jump-back` (PR #1
+  closed unmerged, superseded by `OrcaLocator`). Enabled private
+  vulnerability reporting.
