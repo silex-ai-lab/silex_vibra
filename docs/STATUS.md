@@ -1,5 +1,9 @@
 # Vibra — current status
 
+**0.5.1** (2026-12-02). Source-only, as 0.5.0. One fix: a click on a session
+running as an Orca chat also switches Orca to the workspace that holds the
+chat, instead of only bringing Orca forward.
+
 **0.5.0** (2026-11-27). Source-only, as 0.4.2 was: the Developer ID
 certificate does not exist yet, so no signed DMG is attached. Adds, since
 0.4.2: `Vibra --wait-stats`, the test-edit sentence in **Code checks**, a
