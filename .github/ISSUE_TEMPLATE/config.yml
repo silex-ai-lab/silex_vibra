@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Troubleshooting and known limitations
+    url: https://github.com/silex-ai-lab/silex_vibra/blob/main/docs/troubleshooting.md
+    about: Several gaps are known and documented, such as jump-back inside tmux.
+  - name: Report a security vulnerability
+    url: https://github.com/silex-ai-lab/silex_vibra/security/advisories/new
+    about: Please report security problems privately, not as a public issue.

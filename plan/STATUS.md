@@ -3,10 +3,9 @@
 Resume point for [OSS-GROWTH-PLAN.md](OSS-GROWTH-PLAN.md). Update this file at
 the end of every session.
 
-**Last updated:** 2026-12-02 · **Baseline commit:** `d23985a` (`main`, after
-PR #20) · **Repo stats:** not rechecked
-in this run (the run makes no network request); the last recorded figure, 1
-star, is from 2026-10-01 and is stale.
+**Last updated:** 2026-12-03 · **Baseline commit:** `6a14473` (`main`, after
+PR #22, release 0.5.1) · **Repo stats:** 4 stars, no topics, no homepage
+(checked 2026-12-03 with `gh repo view`).
 
 ## Items
 
@@ -14,15 +13,15 @@ star, is from 2026-10-01 and is stale.
 |---|---|---|---|
 | 1 | Signing and distribution | **Pipeline built, awaiting certificate** 2026-11-13 | Owner chose Developer ID; enrollment due about 2026-11-15. Universal hardened DMG, CI dry run green (run 43382966703), tag-only `release.yml`. Waits on Apple enrollment and the 8 secrets (`docs/RUNBOOK-developer-id.md`), then plan task 14. Unblocks #10 listing and launch. |
 | 2 | First-screen demo | Not started — owner | Needs a real screen recording with live sessions. |
-| 3 | Outcome headline | **Done** 2026-09-28 (branch `oss-growth-day1`, not yet pushed) | |
-| 4 | Slim README | **Done** 2026-09-28 (not yet pushed) | 149 lines; moved to `docs/features.md`, `troubleshooting.md`, `development.md`, `privacy.md`, `CHANGELOG.md`. |
-| 5 | Two-minute first success | **Done** 2026-09-28 (not yet pushed) | Scoped to Claude Code / Codex. |
-| 6 | Privacy block | **Done** 2026-09-28 (not yet pushed) | Full text verbatim in `docs/privacy.md`. |
+| 3 | Outcome headline | **Done** 2026-09-28, on `main` since `34a90ff` | |
+| 4 | Slim README | **Done** 2026-09-28, on `main` since `34a90ff` | 149 lines then; 302 after the 2026-10-01 restyle; moved to `docs/features.md`, `troubleshooting.md`, `development.md`, `privacy.md`, `CHANGELOG.md`. |
+| 5 | Two-minute first success | **Done** 2026-09-28, on `main` since `34a90ff` | Scoped to Claude Code / Codex. |
+| 6 | Privacy block | **Done** 2026-09-28, on `main` since `34a90ff` | Full text verbatim in `docs/privacy.md`. |
 | 7 | State consistency | **Partly done** 2026-09-28 | README/ROADMAP/STATUS reconciled. **Pending owner:** edit the 2026-09-27 Release body (source-only note, two dead links). |
-| 8 | Per-agent guides | **Done** 2026-09-28 (not yet pushed) | `docs/agents/*.md`, per-state evidence. Follow-up: record a live Claude Code observation. |
+| 8 | Per-agent guides | **Done** 2026-09-28, on `main` since `34a90ff` | `docs/agents/*.md`, per-state evidence. Follow-up: record a live Claude Code observation. |
 | 9 | Topics / homepage | **Pending owner go-ahead** | Topics proposed in the Day-1 plan. Homepage after #1. |
 | 10 | `--query` + skill ecosystem | **Example done** 2026-09-28 | In `docs/features.md`; listing after #1. |
-| 11 | CONTRIBUTING + issue templates | Not started | After #1. |
+| 11 | CONTRIBUTING + issue templates | **Done** 2026-12-03 (branch `docs/contributing`) | Done before #1: nothing in it depends on signing. Private vulnerability reporting enabled on the repository 2026-12-03, so the security contact link works. |
 | 12 | Evidence: minutes agents waited on you | **Closed** 2026-11-13 (PR #16, `3180b69`) | `Vibra --wait-stats` stays as a CLI; n=1 pilot in `docs/research/2026-11-12/wait-pilot.md`. Owner decided: no "minutes waited" UI, plan task 9 cancelled. Reasons below. |
 
 ## Decision: no wait-minutes UI, task 9 cancelled (item 12)
@@ -97,3 +96,9 @@ such as time blocked on approvals alone.
 - 2026-11-27. Follow-up after the tag: the click also switches Orca to the
   workspace that owns the chat (PR #20, `d23985a`). On `main`, not in any
   release yet.
+- 2026-12-03. Added `CONTRIBUTING.md` and issue forms (item 11), linked from
+  all four READMEs. Deleted 13 local and 15 remote branches whose work is on
+  `main`. Then, on the owner's decision, deleted `chore/notarization` (never
+  opened as a PR, superseded by `release.yml`) and `orca-jump-back` (PR #1
+  closed unmerged, superseded by `OrcaLocator`). Enabled private
+  vulnerability reporting.

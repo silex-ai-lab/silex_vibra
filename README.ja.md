@@ -281,7 +281,8 @@ OpenCode のトークンカナリアが実行されなければ `make test` は�
 ## 詳細とコントリビュート
 
 [機能](docs/features.md) · [トラブルシューティングと制限](docs/troubleshooting.md) ·
-[開発](docs/development.md) · [変更履歴](CHANGELOG.md) · [ロードマップ](docs/ROADMAP.md)
+[開発](docs/development.md) · [変更履歴](CHANGELOG.md) · [ロードマップ](docs/ROADMAP.md) ·
+[コントリビュート](CONTRIBUTING.md)
 
 Issue と Pull Request を歓迎します。テストは `swift test` ではなく `make test` で実行してください。
 `swift test` は Xcode のないマシンではテストを 1 つも実行しません。

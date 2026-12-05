@@ -290,7 +290,8 @@ Star it so you can find it the next time an agent has been waiting on you withou
 ## More and contributing
 
 [Features](docs/features.md) · [Troubleshooting & limitations](docs/troubleshooting.md) ·
-[Development](docs/development.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)
+[Development](docs/development.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md) ·
+[Contributing](CONTRIBUTING.md)
 
 Issues and pull requests are welcome. Run the tests with `make test`, not
 `swift test`, which runs zero tests on a machine without Xcode.
