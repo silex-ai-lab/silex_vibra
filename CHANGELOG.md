@@ -9,8 +9,8 @@
   staples the DMG, and drafts the GitHub release with the DMG and its SHA-256.
   Homebrew and source builds are unchanged and stay ad-hoc signed.
 - **The Automation dialog no longer says every copy is ad-hoc signed.** It
-  now says a source build is ad-hoc signed and may be asked again after a
-  rebuild, and points a missing Automation entry at the current release or
+  now says a source build is ad-hoc signed by default and may be asked
+  again after a rebuild, and points a missing Automation entry at the current release or
   `make install`.
 
 ## 0.5.1

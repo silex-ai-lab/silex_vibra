@@ -398,8 +398,9 @@ final class MenuBarController: NSObject, NSMenuDelegate {
                 + "→ Automation → Vibra → enable \(app).\n\nIf Vibra isn't listed "
                 + "there yet, macOS never showed it the prompt. Update to the "
                 + "current release, or run `make install` for a source build, "
-                + "and try once more.\n\nA source build is ad-hoc signed, so "
-                + "each rebuild changes its identity and macOS may ask again."
+                + "and try once more.\n\nA source build is ad-hoc signed by "
+                + "default, so each rebuild changes its identity and macOS may "
+                + "ask again."
             )
         case .noTerminalOwnsTTY(let tty, let owner):
             switch owner {
