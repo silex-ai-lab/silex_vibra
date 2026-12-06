@@ -1,5 +1,10 @@
 # Vibra — current status
 
+**0.6.0** (in release). The first prebuilt app: a universal DMG signed with
+the Developer ID of SILEX AI, Inc. and notarized by the tag's release
+workflow. Homebrew and source builds stay ad-hoc signed. The Automation dialog
+no longer says every copy is ad-hoc signed.
+
 **0.5.1** (2026-12-02). Source-only, as 0.5.0. One fix: a click on a session
 running as an Orca chat also switches Orca to the workspace that holds the
 chat, instead of only bringing Orca forward.

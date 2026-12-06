@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0
+
+- **First prebuilt app: a signed and notarized DMG.** The tag's release
+  workflow builds a universal app (Apple Silicon and Intel, macOS 14 or later)
+  with the hardened runtime and the Apple Events entitlement, signs it with
+  the Developer ID of SILEX AI, Inc. (team `7A8G2U4R2V`), notarizes and
+  staples the DMG, and drafts the GitHub release with the DMG and its SHA-256.
+  Homebrew and source builds are unchanged and stay ad-hoc signed.
+- **The Automation dialog no longer says every copy is ad-hoc signed.** It
+  now says a source build is ad-hoc signed and may be asked again after a
+  rebuild, and points a missing Automation entry at the current release or
+  `make install`.
+
 ## 0.5.1
 
 - **Fix: clicking a session that runs as an Orca chat also switches Orca to
