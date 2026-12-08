@@ -1,6 +1,10 @@
 # Vibra — current status
 
-**0.6.0** (in release). The first prebuilt app: a universal DMG signed with
+**0.6.1** (in release). The first published prebuilt app: the signed,
+notarized universal DMG from 0.6.0, plus a fix to `Vibra --jump`, which now
+prefers a running session over a finished one with the same name.
+
+**0.6.0** (not published; superseded by 0.6.1). The first prebuilt app: a universal DMG signed with
 the Developer ID of SILEX AI, Inc. and notarized by the tag's release
 workflow. Homebrew and source builds stay ad-hoc signed. The Automation dialog
 no longer says every copy is ad-hoc signed.
