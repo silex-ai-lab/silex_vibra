@@ -3,15 +3,15 @@
 Resume point for [OSS-GROWTH-PLAN.md](OSS-GROWTH-PLAN.md). Update this file at
 the end of every session.
 
-**Last updated:** 2026-12-03 · **Baseline commit:** `6a14473` (`main`, after
-PR #22, release 0.5.1) · **Repo stats:** 4 stars, no topics, no homepage
+**Last updated:** 2026-12-07 · **Baseline commit:** `3d7da9c` (`main`, after
+PR #24, release 0.6.0) · **Repo stats:** 4 stars, no topics, no homepage
 (checked 2026-12-03 with `gh repo view`).
 
 ## Items
 
 | # | Item | State | Notes |
 |---|---|---|---|
-| 1 | Signing and distribution | **Pipeline built, awaiting certificate** 2026-11-13 | Owner chose Developer ID; enrollment due about 2026-11-15. Universal hardened DMG, CI dry run green (run 43382966703), tag-only `release.yml`. Waits on Apple enrollment and the 8 secrets (`docs/RUNBOOK-developer-id.md`), then plan task 14. Unblocks #10 listing and launch. |
+| 1 | Signing and distribution | **First signed release built** 2026-12-07, draft not yet published | Certificate `Developer ID Application: SILEX AI, Inc. (7A8G2U4R2V)`, Organization enrollment. 8 secrets in the `release` environment. v0.6.0 run 47623284171 (attempt 3) notarized, stapled and drafted the DMG; a fresh download passes `stapler validate` and both `spctl` checks as Notarized Developer ID. Publish waits on the iTerm2 jump check (log, 2026-12-07). Unblocks #10 listing and launch. |
 | 2 | First-screen demo | Not started — owner | Needs a real screen recording with live sessions. |
 | 3 | Outcome headline | **Done** 2026-09-28, on `main` since `34a90ff` | |
 | 4 | Slim README | **Done** 2026-09-28, on `main` since `34a90ff` | 149 lines then; 302 after the 2026-10-01 restyle; moved to `docs/features.md`, `troubleshooting.md`, `development.md`, `privacy.md`, `CHANGELOG.md`. |
@@ -46,9 +46,8 @@ such as time blocked on approvals alone.
 
 ## Open decisions
 
-- **Developer ID**: the owner chose it and asked for a runbook (2026-11-12).
-  Enrollment (Organization or Individual) waits about two days from
-  2026-11-13, then the runbook's secrets.
+- **Publish v0.6.0**: after Return to Session in iTerm2 passes on the signed
+  build, which needs the owner at the Mac to allow the Automation prompt.
 - **Launch**: post only after plan task 14 passes. Copy and checklist are in
   [LAUNCH-KIT.md](LAUNCH-KIT.md).
 
@@ -102,3 +101,20 @@ such as time blocked on approvals alone.
   opened as a PR, superseded by `release.yml`) and `orca-jump-back` (PR #1
   closed unmerged, superseded by `OrcaLocator`). Enabled private
   vulnerability reporting.
+- 2026-12-05 to 2026-12-07. Developer ID done (item 1). Enrollment had stopped
+  at the Program License Agreement; the owner accepted it and paid on
+  2026-12-05, and the account enrolled as SILEX AI, Inc., Team ID
+  `7A8G2U4R2V`. The owner created the certificate, the notary API key and the
+  8 secrets in the `release` environment (required reviewer: owner; `v*` tags
+  only). The first v0.6.0 run (47623284171, attempt 2) timed out: Apple's first
+  notarization for the team stayed In Progress past the 30 min `notarytool`
+  limit. A later v0.5.1 re-run notarized in 25 s; its draft was deleted
+  because 0.5.1 stays source only. v0.6.0 attempt 3 passed; a fresh download
+  of the draft DMG matches its `.sha256`, passes `stapler validate`, and both
+  the DMG and the app pass `spctl` as Notarized Developer ID, universal
+  `x86_64 arm64`, hardened runtime. On this Mac, a copy from a quarantined DMG
+  opened with no Gatekeeper block (App Translocation applied because it was
+  not moved by hand in Finder), `Vibra --query` exits 0, and
+  `Vibra --jump` focused Orca for all four live sessions, all of them Orca
+  chats. Not yet checked on the signed build: Return to Session in iTerm2,
+  which needs the Automation prompt allowed by the owner.
