@@ -128,7 +128,10 @@ if [ "$mode" = release ]; then
   # mounted; step 4 remounts the stapled image for the spctl checks.
   detach_dmg
   note "step 4: notarize and staple"
-  submit_out=$(xcrun notarytool submit "$dmg" "${notary_args[@]}" --wait --timeout 30m 2>&1) || {
+  # A team's first submissions can sit In Progress for well over 30 min (v0.6.0
+  # attempt 2 timed out at 30m; later ones took 25 s). Keep this under the
+  # job's timeout-minutes in release.yml so the cleanup steps still run.
+  submit_out=$(xcrun notarytool submit "$dmg" "${notary_args[@]}" --wait --timeout 100m 2>&1) || {
     printf '%s\n' "$submit_out"
     die "notarytool submit failed"
   }
