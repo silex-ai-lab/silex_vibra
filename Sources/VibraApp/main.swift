@@ -188,18 +188,30 @@ if let i = CommandLine.arguments.firstIndex(of: "--jump"),
     let wanted = CommandLine.arguments[i + 1]
     let now = Date()
     let engine = StateEngine()
-    var matched: Session?
-    for adapter in AdapterRegistry.all() {
-        for s in adapter.discoverSessionsSafely()
-            where now.timeIntervalSince(s.lastActivity) <= 12 * 3600
-            && (s.projectName == wanted || s.id == wanted) {
-            var s2 = s
-            s2.state = engine.classify(lastEvent: s.lastEvent, lastActivity: s.lastActivity, now: now)
-            if matched == nil { matched = s2 }
-        }
+    let sessions = AdapterRegistry.all().flatMap { $0.discoverSessionsSafely() }.map { s -> Session in
+        var s2 = s
+        s2.state = engine.classify(lastEvent: s.lastEvent, lastActivity: s.lastActivity, now: now)
+        return s2
     }
-    guard let session = matched else {
-        print("no live session with project name \(wanted)")
+    let locator = ProcessLocator()
+    let runningBundleIDs = Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier))
+    let target = JumpTarget.choose(wanted, among: sessions, now: now) {
+        JumpLiveness.of($0, locator: locator, runningBundleIDs: runningBundleIDs)
+    }
+    let session: Session
+    switch target {
+    case .chosen(let s, .running), .chosen(let s, .unknown):
+        session = s
+    case .chosen(let s, .exited):
+        print("FAIL: found \(s.agent.displayName) session \(s.id) in \(s.cwd), but its process is not running")
+        print("      start the agent in that folder, then retry")
+        exit(2)
+    case .noMatch(let hint):
+        print("no session named \(wanted) active in the last 12 hours")
+        if let hint {
+            print("      --jump takes a project name (the folder's last component) or a session id, not a path")
+            print("      try: Vibra --jump \(hint)")
+        }
         exit(2)
     }
     print("jumping to \(session.agent.displayName) \(session.projectName) ...")
