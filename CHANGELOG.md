@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.6.1
+
+- **First published signed DMG.** 0.6.0 was built and notarized but never
+  published; 0.6.1 carries the same signed, notarized universal DMG plus the
+  fix below.
+- **Fix: `Vibra --jump <name>` prefers a running session.** It took the first
+  same-named session it found, so a finished session could hide one still
+  running and the jump failed with "no published session->process link". It
+  now ranks matches running, then unknown, then exited, newest first, says
+  when the chosen session's process has exited, and suggests the folder name
+  when given a path. Clicking a session in the menu is unchanged.
+- **Release workflow waits up to 100 minutes for notarization** (was 30), with
+  the job limit raised to 120 minutes, after Apple held the team's first
+  submission past 30 minutes.
+
 ## 0.6.0
 
 - **First prebuilt app: a signed and notarized DMG.** The tag's release
