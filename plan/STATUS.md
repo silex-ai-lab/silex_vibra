@@ -3,15 +3,15 @@
 Resume point for [OSS-GROWTH-PLAN.md](OSS-GROWTH-PLAN.md). Update this file at
 the end of every session.
 
-**Last updated:** 2026-12-07 · **Baseline commit:** `3d7da9c` (`main`, after
-PR #24, release 0.6.0) · **Repo stats:** 4 stars, no topics, no homepage
+**Last updated:** 2026-12-08 · **Baseline commit:** `be3d87d` (`main`, after
+PR #27, release 0.6.1) · **Repo stats:** 4 stars, no topics, no homepage
 (checked 2026-12-03 with `gh repo view`).
 
 ## Items
 
 | # | Item | State | Notes |
 |---|---|---|---|
-| 1 | Signing and distribution | **First signed release built** 2026-12-07, draft not yet published | Certificate `Developer ID Application: SILEX AI, Inc. (7A8G2U4R2V)`, Organization enrollment. 8 secrets in the `release` environment. v0.6.0 run 47623284171 (attempt 3) notarized, stapled and drafted the DMG; a fresh download passes `stapler validate` and both `spctl` checks as Notarized Developer ID. Publish waits on the iTerm2 jump check (log, 2026-12-07). Unblocks #10 listing and launch. |
+| 1 | Signing and distribution | **Done** 2026-12-08, v0.6.1 published | Certificate `Developer ID Application: SILEX AI, Inc. (7A8G2U4R2V)`, Organization enrollment. 8 secrets in the `release` environment. v0.6.1 run 48027033945 notarized, stapled and drafted the DMG; published 2026-12-08 as Latest. v0.6.0 stays an unpublished draft (superseded). Unblocks #10 listing and launch. |
 | 2 | First-screen demo | Not started — owner | Needs a real screen recording with live sessions. |
 | 3 | Outcome headline | **Done** 2026-09-28, on `main` since `34a90ff` | |
 | 4 | Slim README | **Done** 2026-09-28, on `main` since `34a90ff` | 149 lines then; 302 after the 2026-10-01 restyle; moved to `docs/features.md`, `troubleshooting.md`, `development.md`, `privacy.md`, `CHANGELOG.md`. |
@@ -46,8 +46,6 @@ such as time blocked on approvals alone.
 
 ## Open decisions
 
-- **Publish v0.6.0**: after Return to Session in iTerm2 passes on the signed
-  build, which needs the owner at the Mac to allow the Automation prompt.
 - **Launch**: post only after plan task 14 passes. Copy and checklist are in
   [LAUNCH-KIT.md](LAUNCH-KIT.md).
 
@@ -118,3 +116,17 @@ such as time blocked on approvals alone.
   `Vibra --jump` focused Orca for all four live sessions, all of them Orca
   chats. Not yet checked on the signed build: Return to Session in iTerm2,
   which needs the Automation prompt allowed by the owner.
+- 2026-12-08. v0.6.1 published, the first public signed DMG
+  (https://github.com/silex-ai-lab/silex_vibra/releases/tag/v0.6.1). It adds
+  `19b443b` (`--jump` prefers a running session) to the 0.6.0 build; the
+  v0.6.0 draft was left unpublished. PR #27, tag on `be3d87d`, release run
+  48027033945. The draft DMG matched its `.sha256`, passed `stapler validate`,
+  both `spctl` checks as Notarized Developer ID, hardened runtime, Apple Events
+  entitlement, `x86_64 arm64`, version 0.6.1. Installed in /Applications:
+  `--query` exits 0; `--jump` focused Orca for silex_vibra and opensilex-b
+  (two same-named sessions), and exited 2 with the new message for an exited
+  session and for a path. `Vibra --jump vibra-jumptest` focused iTerm2 on the
+  signed 0.6.1 build after the screen was unlocked (an earlier try timed out
+  while iTerm2 itself did not answer Apple Events). After publish, the public
+  DMG download matched its `.sha256` and was byte-identical to the verified
+  draft, and `/releases/latest` points at v0.6.1.
